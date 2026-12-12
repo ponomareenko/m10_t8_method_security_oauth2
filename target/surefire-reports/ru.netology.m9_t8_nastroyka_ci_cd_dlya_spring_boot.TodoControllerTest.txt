@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: ru.netology.m9_t8_nastroyka_ci_cd_dlya_spring_boot.TodoControllerTest
+-------------------------------------------------------------------------------
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.636 s -- in ru.netology.m9_t8_nastroyka_ci_cd_dlya_spring_boot.TodoControllerTest

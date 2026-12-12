@@ -1,0 +1,9 @@
+ru/netology/dto/request/CreateTaskRequest.class
+ru/netology/M9T8NastroykaCiCdDlyaSpringBootApplication.class
+ru/netology/service/TodoService.class
+ru/netology/dto/response/AllTasksResponse.class
+ru/netology/repository/TodoRepository.class
+ru/netology/dto/response/TaskResponse.class
+ru/netology/controller/TodoController.class
+ru/netology/model/Task.class
+ru/netology/dto/request/UpdateTaskRequest.class

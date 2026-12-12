@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TodoService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">m9_t8_nastroyka_ci_cd_dlya_spring_boot</a> &gt; <a href="index.source.html" class="el_package">ru.netology.service</a> &gt; <span class="el_source">TodoService.java</span></div><h1>TodoService.java</h1><pre class="source lang-java linenums">package ru.netology.service;
+
+import org.springframework.stereotype.Service;
+import ru.netology.model.Task;
+import ru.netology.repository.TodoRepository;
+
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.List;
+import java.util.concurrent.atomic.AtomicInteger;
+
+@Service
+public class TodoService {
+    private final TodoRepository todoRepository;
+<span class="fc" id="L15">    private final AtomicInteger genId = new AtomicInteger(0);</span>
+
+<span class="fc" id="L17">    public TodoService(TodoRepository todoRepository) {</span>
+<span class="fc" id="L18">        this.todoRepository = todoRepository;</span>
+<span class="fc" id="L19">    }</span>
+
+    public synchronized Task setTaskList(String title) {
+<span class="fc" id="L22">        int newId = increaseId();</span>
+<span class="fc" id="L23">        String nowDateTime = LocalDateTime.now().format(DateTimeFormatter.ISO_DATE_TIME);</span>
+<span class="pc bpc" id="L24" title="1 of 2 branches missed.">        if (todoRepository.setTaskList(newId, title, false, nowDateTime)) {</span>
+<span class="fc" id="L25">            return new Task(newId, title, false, nowDateTime);</span>
+        }
+<span class="nc" id="L27">        return null;</span>
+    }
+
+    public synchronized List&lt;Task&gt; getTaskList() {
+<span class="fc" id="L31">        return todoRepository.getTaskList();</span>
+    }
+
+    public Task getTask(int id) {
+<span class="nc bnc" id="L35" title="All 2 branches missed.">        for(Task taskCount : getTaskList()) {</span>
+<span class="nc bnc" id="L36" title="All 2 branches missed.">            if (id == taskCount.getId()) {</span>
+<span class="nc" id="L37">                return taskCount;</span>
+            }
+<span class="nc" id="L39">        }</span>
+
+<span class="nc" id="L41">        return null;</span>
+    }
+
+    private int increaseId() {
+<span class="fc" id="L45">        return genId.incrementAndGet();</span>
+    }
+
+    public synchronized boolean updateTask(int id, String title, boolean status) {
+<span class="fc" id="L49">        int index = findTaskIndexById(id);</span>
+<span class="fc bfc" id="L50" title="All 2 branches covered.">        if (index != -1) {</span>
+<span class="fc" id="L51">            todoRepository.updateTitle(index, title);</span>
+<span class="fc" id="L52">            todoRepository.updateStatus(index, status);</span>
+<span class="fc" id="L53">            return true;</span>
+        }
+<span class="fc" id="L55">        return false;</span>
+    }
+
+    public synchronized boolean deleteTask(int id) {
+<span class="fc" id="L59">        int index = findTaskIndexById(id);</span>
+<span class="fc bfc" id="L60" title="All 2 branches covered.">        if (index != -1) {</span>
+<span class="fc" id="L61">            todoRepository.deleteTask(index);</span>
+<span class="fc" id="L62">            return true;</span>
+        }
+<span class="fc" id="L64">        return false;</span>
+    }
+
+    private int findTaskIndexById(int id) {
+<span class="fc" id="L68">        List&lt;Task&gt; taskList = todoRepository.getTaskList();</span>
+<span class="fc bfc" id="L69" title="All 2 branches covered.">        for (int i = 0; i &lt; taskList.size(); i++) {</span>
+<span class="fc bfc" id="L70" title="All 2 branches covered.">            if (id == taskList.get(i).getId()) {</span>
+<span class="fc" id="L71">                return i;</span>
+            }
+        }
+<span class="fc" id="L74">        return -1;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

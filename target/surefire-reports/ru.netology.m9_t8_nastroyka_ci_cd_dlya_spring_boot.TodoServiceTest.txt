@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: ru.netology.m9_t8_nastroyka_ci_cd_dlya_spring_boot.TodoServiceTest
+-------------------------------------------------------------------------------
+Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in ru.netology.m9_t8_nastroyka_ci_cd_dlya_spring_boot.TodoServiceTest
